@@ -25,6 +25,9 @@
 #include "SmartPlanner.h"
 #include "ratpack/swerve/SwerveConfig.h"
 
+#include "rev/SparkMax.h"
+
+
 
 class Robot : public frc::TimedRobot {
  public:
@@ -72,5 +75,8 @@ class Robot : public frc::TimedRobot {
   std::shared_ptr<SmartPlanner> m_smartPlanner;
 
   frc::XboxController m_debug{2};
+
+  rev::spark::SparkMax m_shooterMotor{30, rev::spark::SparkMax::MotorType::kBrushed};
+
 
 };

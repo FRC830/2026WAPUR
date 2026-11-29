@@ -8,17 +8,17 @@ class ControllerInterface
     public:
         ControllerInterface() = default;
         ~ControllerInterface() = default;
-        void UpdateRobotControlData(RobotControlData &controlData, bool auton);
+        void UpdateRobotControlData(RobotControlData &controlData);
         void VibrateController(double intensity, double duration);
         void ResetState(RobotControlData &controlData);
     private:
         void UpdateSwerveInput(RobotControlData &controlData);
         void UpdatePigeonInput(RobotControlData &controlData);
         void UpdateStates(RobotControlData &controlData);
+        void UpdateShooter(RobotControlData &controlData);
 
         frc::XboxController m_pilot{0};
         frc::XboxController m_copilot{1};
-        frc::XboxController m_test{2};
         frc::Timer m_timer;
         std::string state = "Starting up";
         double m_slowmodefactor = 0.25;

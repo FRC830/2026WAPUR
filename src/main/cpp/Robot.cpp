@@ -13,6 +13,7 @@
 #include <pathplanner/lib/auto/NamedCommands.h>
 #include <wpinet/WebServer.h>
 #include <frc/Filesystem.h>
+#include <cmath>
 
 Robot::Robot() {
   m_cam = std::make_shared<PhotonVisionCamera>("cam1", ratbot::VisionConfig::ROBOT_TO_CAMERA);
@@ -97,8 +98,19 @@ void Robot::TeleopInit() {
 }
 
 void Robot::TeleopPeriodic() {
+  _controller_interface.UpdateRobotControlData(_robot_control_data);
+
+  //m_shooterMotor.Set(m_debug.GetLeftY());
+
+  
 
 
+  if (!IsAutonomous()) {
+  _swerve.Drive(_robot_control_data.swerveInput.xTranslation, _robot_control_data.swerveInput.yTranslation, _robot_control_data.swerveInput.rotation);
+  m_shooterMotor.SetVoltage(units::voltage::volt_t {
+    _robot_control_data.shootingInputs.Shooting ? 6 : 0
+  });
+  }
 
 
 }

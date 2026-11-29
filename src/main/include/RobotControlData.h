@@ -13,10 +13,14 @@ struct ResetPigeon
 {
     bool reset;
 };
-
+struct ShootingInputs
+{
+    bool Shooting;
+};
 
 struct RobotControlData
 {
     SwerveInput swerveInput;
     ResetPigeon resetPigeon;
+    ShootingInputs shootingInputs;
 };
