@@ -1,15 +1,13 @@
 #include "HAL/ElevatorHAL.h"
 #include <units/angle.h>
 #include <units/angular_velocity.h>
+#include <frc/smartdashboard/SmartDashboard.h>
 
 using namespace units::literals; 
 
-Elevator::Elevator() {
-    // in init function
-    ctre::phoenix6::configs::TalonFXConfiguration talonFXConfigs{};
-
+Elevator::Elevator(): m_elevatorConfig{} {
     // set slot 0 gains
-    auto& slot0Configs = talonFXConfigs.Slot0;
+    auto& slot0Configs = m_elevatorConfig.Slot0;
 
     slot0Configs.kP = 0.6; // A position error of 2.5 rotations results in 12 V output
     slot0Configs.kI = 0.0; // no output for integrated error
@@ -19,7 +17,7 @@ Elevator::Elevator() {
 
 
     // set Motion Magic settings
-    auto& motionMagicConfigs = talonFXConfigs.MotionMagic;
+    auto& motionMagicConfigs = m_elevatorConfig.MotionMagic;
     units::angular_velocity::turns_per_second_t temprps{80.0};
     motionMagicConfigs.MotionMagicCruiseVelocity = temprps;// Target cruise velocity of 80 rps
     units::angular_acceleration::turns_per_second_squared_t tempacc{160.0};
@@ -30,7 +28,35 @@ Elevator::Elevator() {
     m_elevatorA.GetConfigurator().Apply(motionMagicConfigs);
 
     m_elevatorB.SetControl(m_followerRequest);
+
+    PutTuningConstants();
 }
+
+void Elevator::PutTuningConstants() {
+    auto &motionMagicConfigs = m_elevatorConfig.MotionMagic;
+
+    frc::SmartDashboard::PutNumber("Elevator Cruise Velocity", m_elevatorConfig.MotionMagic.MotionMagicCruiseVelocity.value());
+    frc::SmartDashboard::PutNumber("Elevator Acceleration", m_elevatorConfig.MotionMagic.MotionMagicAcceleration.value());
+    frc::SmartDashboard::PutNumber("Elevator Jerk", m_elevatorConfig.MotionMagic.MotionMagicJerk.value());
+}
+
+void Elevator::ApplyTuningConstants() {
+    auto &motionMagicConfigs = m_elevatorConfig.MotionMagic;
+
+    motionMagicConfigs.MotionMagicCruiseVelocity = units::angular_velocity::turns_per_second_t {
+        frc::SmartDashboard::GetNumber("Elevator Cruise Velocity", motionMagicConfigs.MotionMagicCruiseVelocity.value())     
+    };
+    motionMagicConfigs.MotionMagicAcceleration = units::angular_acceleration::turns_per_second_squared_t {
+        frc::SmartDashboard::GetNumber("Elevator Accceleration", motionMagicConfigs.MotionMagicAcceleration.value())     
+    };
+    motionMagicConfigs.MotionMagicJerk = units::angular_jerk::turns_per_second_cubed_t {
+        frc::SmartDashboard::GetNumber("Elevator Jerk", motionMagicConfigs.MotionMagicJerk.value())     
+    };
+    // finish getting the remaining constants
+
+    m_elevatorA.GetConfigurator().Apply(motionMagicConfigs);
+}
+
 void Elevator::MoveByInc(int dir){
     units::angle::turn_t convertrot{m_request.Position()};
     if (dir == 1){

@@ -21,8 +21,12 @@ class Elevator {
         void ToLevel3();
         void ToLevel4();
 
+        void PutTuningConstants();
+        void ApplyTuningConstants();
 
     private:
+        ctre::phoenix6::configs::TalonFXConfiguration m_elevatorConfig;
+
         ctre::phoenix6::hardware::TalonFX m_elevatorA{ELEVATOR_MOTOR_A_ID};
         ctre::phoenix6::hardware::TalonFX m_elevatorB{ELEVATOR_MOTOR_B_ID};
 

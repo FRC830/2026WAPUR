@@ -8,6 +8,10 @@ void ElevatorManager::HandleInput(RobotControlData &RobotControlData) {
 
 };
 
+void ElevatorManager::ApplyTuningConstants() {
+    m_Elevator.ApplyTuningConstants();
+}
+
 void ElevatorManager::ResetState() {
     // m_Elevator.ResetState();
 }

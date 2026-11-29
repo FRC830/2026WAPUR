@@ -8,6 +8,7 @@ class ElevatorManager {
         ~ElevatorManager() = default;
         void ResetState();
         void HandleInput(RobotControlData &robotControlData);
+        void ApplyTuningConstants();
     private:
         Elevator m_Elevator;
 };
