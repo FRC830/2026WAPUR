@@ -12,6 +12,7 @@ class Elevator {
         ~Elevator() = default;
 
         void MoveElevatorToPos(int level);
+        void MoveByInc(int dir);
         bool IsElevatorAtLevel(int wanted);
         double GetElevatorRot();
         double GetBElevatorRot();

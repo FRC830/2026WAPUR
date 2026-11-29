@@ -11,9 +11,9 @@ Elevator::Elevator() {
     // set slot 0 gains
     auto& slot0Configs = talonFXConfigs.Slot0;
 
-    slot0Configs.kP = 0.03; // A position error of 2.5 rotations results in 12 V output
-    slot0Configs.kI = 0; // no output for integrated error
-    slot0Configs.kD = 0.0; // A velocity error of 1 rps results in 0.1 V outputs
+    slot0Configs.kP = 0.6; // A position error of 2.5 rotations results in 12 V output
+    slot0Configs.kI = 0.0; // no output for integrated error
+    slot0Configs.kD = 0.2; // A velocity error of 1 rps results in 0.1 V outputs
     slot0Configs.kG = 0.0;
     slot0Configs.GravityType = ctre::phoenix6::signals::GravityTypeValue::Elevator_Static;
 
@@ -30,6 +30,17 @@ Elevator::Elevator() {
     m_elevatorA.GetConfigurator().Apply(motionMagicConfigs);
 
     m_elevatorB.SetControl(m_followerRequest);
+}
+void Elevator::MoveByInc(int dir){
+    units::angle::turn_t convertrot{m_request.Position()};
+    if (dir == 1){
+        convertrot+=units::angle::turn_t(5);
+    }else if (dir == -1){
+        convertrot-=units::angle::turn_t(5);
+    }
+    m_elevatorA.SetControl(m_request.WithPosition(convertrot));
+    m_elevatorB.SetControl(ctre::phoenix6::controls::Follower{ELEVATOR_MOTOR_A_ID, ctre::phoenix6::signals::MotorAlignmentValue::Opposed});
+
 }
 
 #include <iostream>
