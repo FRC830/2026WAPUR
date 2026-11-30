@@ -69,12 +69,8 @@ void Elevator::MoveElevatorToPos(int level, bool manual, int dir){
         {
             convertrot = units::angle::turn_t(level4);
         }
-        else if (level == 0)
-        {
-            convertrot += units::angle::turn_t(level0);
-        }
     }
-    if (m_elevatorA.GetPosition().GetValue().value()<ratbot::MAX_ELEVATOR_HEIGHT)
+    if (m_elevatorA.GetPosition().GetValue().value()<ratbot::MAX_ELEVATOR_HEIGHT && level0 == false)
     {
         m_elevatorA.SetControl(m_request.WithPosition(convertrot));
         m_elevatorB.SetControl(ctre::phoenix6::controls::Follower{ELEVATOR_MOTOR_A_ID, ctre::phoenix6::signals::MotorAlignmentValue::Opposed});
