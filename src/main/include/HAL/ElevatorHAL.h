@@ -41,7 +41,7 @@ class Elevator {
         static constexpr double kSpoolCircumference = kSpoolDiameter * 3.14159265359;
 
         static constexpr double kMaxHeight = 50.0; //Need to be changed to actual max height of elevator
-
+        
         double level0 = 0.0;
         double level1 = 1.0;
         double level2 = 2.0;

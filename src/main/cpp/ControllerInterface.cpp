@@ -97,22 +97,22 @@ void ControllerInterface::UpdateClawInput(RobotControlData &controlData)
 void ControllerInterface::UpdateStates(RobotControlData &controlData)
 {
 
-    if (m_copilot.GetRightBumperButton()) // Intaking
+    if (m_copilot.GetLeftTriggerAxis()>0.2) // Intaking
     {
         controlData.states.Intaking = true; // Ensure Intaking is false when Launching is toggled
         controlData.states.Scoring = false; // Ensure Scoring is false when Launching is toggled
-        controlData.states.Level0 = true;
-        controlData.states.Level1 = false;
+        controlData.states.Level0 = false;
+        controlData.states.Level1 = true;
         controlData.states.Level2 = false;
         controlData.states.Level3 = false;
         controlData.states.Level4 = false;
     }
-    else if (m_copilot.GetLeftBumperButton())
+    else if (m_copilot.GetRightTriggerAxis()>0.2)
     {                                        // Scoring
         controlData.states.Intaking = false; //
         controlData.states.Scoring = true;   // Ensure Scoring is false when Launching is toggled
     }
-    else if (m_copilot.GetAButton())
+    else if (m_copilot.GetAButtonPressed())
     {
         controlData.states.Level0 = false;
         controlData.states.Level1 = true;
@@ -150,7 +150,7 @@ void ControllerInterface::UpdateStates(RobotControlData &controlData)
     }
     else if (m_copilot.GetBackButtonPressed())
     {
-        controlData.states.Level0 = false;
+        controlData.states.Level0 = true;
         controlData.states.Level1 = false;
         controlData.states.Level2 = false;
         controlData.states.Level3 = false;

@@ -50,11 +50,6 @@ void Elevator::MoveByInc(int dir){
 void Elevator::MoveElevatorToPos(int level, bool manual, int dir){
     
     if(manual){
-        // if (dir == 1){
-        //     angle+=units::angle::turn_t(1);
-        // }else if (dir == -1){
-        //     angle-=units::angle::turn_t(1);
-        // }
         convertrot += units::angle::turn_t(dir);
     }
     else{
@@ -76,7 +71,7 @@ void Elevator::MoveElevatorToPos(int level, bool manual, int dir){
         }
         else if (level == 0)
         {
-            convertrot = units::angle::turn_t(level0);
+            convertrot += units::angle::turn_t(level0);
         }
     }
     if (m_elevatorA.GetPosition().GetValue().value()<ratbot::MAX_ELEVATOR_HEIGHT)
