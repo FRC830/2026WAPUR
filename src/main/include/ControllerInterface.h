@@ -2,6 +2,7 @@
 #include <frc/XboxController.h>
 #include "RobotControlData.h"
 #include <frc/Timer.h>
+#include "HAL/ElevatorHAL.h"
 
 class ControllerInterface
 {
@@ -26,5 +27,6 @@ class ControllerInterface
         double m_slowmodefactor = 0.25;
         double m_globalDuration = 0.0;
         bool variable = false;
+        Elevator elevator;
 
 };

@@ -3,6 +3,7 @@
 #include <ctre/phoenix6/controls/MotionMagicVoltage.hpp>
 #include <ctre/phoenix6/TalonFX.hpp>
 #include "CanConfig.h"
+#include "MechanismConfig.h"
 #include <ctre/phoenix6/configs/Configuration.hpp>
 #include <ctre/phoenix6/controls/Follower.hpp>
 
@@ -11,7 +12,7 @@ class Elevator {
         Elevator();
         ~Elevator() = default;
 
-        void MoveElevatorToPos(int level);
+        void MoveElevatorToPos(int level, bool manualmode, int dir);
         void MoveByInc(int dir);
         bool IsElevatorAtLevel(int wanted);
         double GetElevatorRot();
@@ -46,6 +47,8 @@ class Elevator {
         double level2 = 2.0;
         double level3 = 10.0;
         double level4 = 20.0;
+        units::angle::turn_t convertrot{level0};
+
 
         int level = 0;
 

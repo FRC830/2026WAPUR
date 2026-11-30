@@ -145,10 +145,10 @@ void Robot::SwerveInit(){
     (*temp)[i] = &_modules[i];
   }
 
-  std::cout<<"Configure to start"<<std::endl;
+  //std::cout<<"Configure to start"<<std::endl;
   _swerve.Configure(swerveConfig);
   _swerve.SetFieldOriented();
-  std::cout<<"Hey"<<std::endl;
+  //std::cout<<"Hey"<<std::endl;
 }
 
 void Robot::PrintSwerveInfo()
