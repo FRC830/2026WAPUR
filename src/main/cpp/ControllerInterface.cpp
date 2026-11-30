@@ -73,22 +73,24 @@ void ControllerInterface::UpdateElevatorInput(RobotControlData &controlData)
 }
 void ControllerInterface::UpdateClawInput(RobotControlData &controlData)
 {
-    if (controlData.states.Scoring)
-    {
+    if(controlData.states.ManualMode){
+        if (controlData.states.Scoring)
+        {
 
-        controlData.clawInput.ClawState = -1;
+            controlData.clawInput.ClawState = -1;
+            
+        }
+        else if (controlData.states.Intaking)
+        {
+
+            controlData.clawInput.ClawState = 1;
         
-    }
-    else if (controlData.states.Intaking)
-    {
-
-        controlData.clawInput.ClawState = 1;
-       
-    }
-    else
-    {
-        controlData.clawInput.ClawState = 0;
-    
+        }
+        else
+        {
+            controlData.clawInput.ClawState = 0;
+        
+        }
     }
 }
 
@@ -146,15 +148,13 @@ void ControllerInterface::UpdateStates(RobotControlData &controlData)
         controlData.states.Level4 = true;
  
     }
-    else if (m_copilot.GetLeftStickButton())
+    else if (m_copilot.GetBackButtonPressed())
     {
         controlData.states.Level0 = false;
         controlData.states.Level1 = false;
         controlData.states.Level2 = false;
         controlData.states.Level3 = false;
         controlData.states.Level4 = false;
-        controlData.states.Intaking = false;
-        controlData.states.Scoring = false;
         controlData.states.ManualMode = !controlData.states.ManualMode;
     }
     else
