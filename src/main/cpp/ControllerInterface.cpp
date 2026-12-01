@@ -73,24 +73,22 @@ void ControllerInterface::UpdateElevatorInput(RobotControlData &controlData)
 }
 void ControllerInterface::UpdateClawInput(RobotControlData &controlData)
 {
-    if(!controlData.states.ManualMode){
-        if (controlData.states.Scoring)
-        {
+    if (controlData.states.Scoring)
+    {
 
-            controlData.clawInput.ClawState = -1;
-            
-        }
-        else if (controlData.states.Intaking)
-        {
+        controlData.clawInput.ClawState = -1;
+        
+    }
+    else if (controlData.states.Intaking)
+    {
 
-            controlData.clawInput.ClawState = 1;
-        
-        }
-        else
-        {
-            controlData.clawInput.ClawState = 0;
-        
-        }
+        controlData.clawInput.ClawState = 1;
+    
+    }
+    else
+    {
+        controlData.clawInput.ClawState = 0;
+    
     }
 }
 
