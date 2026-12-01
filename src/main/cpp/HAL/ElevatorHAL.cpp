@@ -70,7 +70,10 @@ void Elevator::MoveElevatorToPos(int level, bool manual, int dir){
             convertrot = units::angle::turn_t(level4);
         }
     }
-    if (m_elevatorA.GetPosition().GetValue().value()<ratbot::MAX_ELEVATOR_HEIGHT && level != 0)
+    // Level 0 means "no level requested" and normally holds the elevator still,
+    // but a manual nudge (bumper) doesn't request a level at all, so it must
+    // still be allowed to move even though level == 0 here.
+    if (m_elevatorA.GetPosition().GetValue().value()<ratbot::MAX_ELEVATOR_HEIGHT && (level != 0 || manual))
     {
         m_elevatorA.SetControl(m_request.WithPosition(convertrot));
         m_elevatorB.SetControl(ctre::phoenix6::controls::Follower{ELEVATOR_MOTOR_A_ID, ctre::phoenix6::signals::MotorAlignmentValue::Opposed});
