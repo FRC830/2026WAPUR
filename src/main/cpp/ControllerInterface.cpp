@@ -13,7 +13,7 @@ void ControllerInterface::UpdateRobotControlData(RobotControlData &controlData)
 
     frc::SmartDashboard::PutString("Current State", controlData.states.Scoring ? "Scoring" : (controlData.states.Intaking ? "Intaking" : "Idle"));
     frc::SmartDashboard::PutString("Elevator Level", controlData.states.Level1 ? "Level 1" : (controlData.states.Level2 ? "Level 2" : (controlData.states.Level3 ? "Level 3" : (controlData.states.Level4 ? "Level 4" : "Level 0"))));
-    frc::SmartDashboard::PutString("Manual mode", controlData.states.ManualMode ? "On" : "Off");
+    frc::SmartDashboard::PutString("Elevator nudging", controlData.elevatorInput.manualMode ? "On" : "Off");
 }
 
 void ControllerInterface::UpdateSwerveInput(RobotControlData &controlData)
@@ -31,45 +31,49 @@ void ControllerInterface::UpdatePigeonInput(RobotControlData &controlData)
 #include <iostream>
 void ControllerInterface::UpdateElevatorInput(RobotControlData &controlData)
 {
-    if (controlData.states.ManualMode)
+    if (m_copilot.GetLeftBumperButtonPressed())
     {
-        if (m_copilot.GetLeftBumperButtonPressed())
-        {
-            controlData.elevatorInput.dir = 1;
-        }
-        else if (m_copilot.GetRightBumperButtonPressed())
-        {
-            controlData.elevatorInput.dir = -1;
-        }
-        else
-        {
-            controlData.elevatorInput.dir = 0;
-        }
+        controlData.elevatorInput.dir = 1;
+    }
+    else if (m_copilot.GetRightBumperButtonPressed())
+    {
+        controlData.elevatorInput.dir = -1;
     }
     else
     {
-        if (controlData.states.Level1)
-        {
-            controlData.elevatorInput.Level = 1;
-        }
-        else if (controlData.states.Level2)
-        {
-            controlData.elevatorInput.Level = 2;
-        }
-        else if (controlData.states.Level3)
-        {
-            controlData.elevatorInput.Level = 3;
-        }
-        else if (controlData.states.Level4)
-        {
-            controlData.elevatorInput.Level = 4;
-        }
-        else
-        {
-            controlData.elevatorInput.Level = 0; // No level selected
-        }
+        controlData.elevatorInput.dir = 0;
     }
-    controlData.elevatorInput.manualMode = controlData.states.ManualMode;
+
+    // Nudging and going to a level are mutually exclusive: whenever a bumper
+    // is nudging the elevator, don't also request a level (Level 0 means "no
+    // level requested"), so the nudge isn't immediately overridden by a
+    // stale level target.
+    controlData.elevatorInput.manualMode = controlData.elevatorInput.dir != 0;
+
+    if (controlData.elevatorInput.manualMode)
+    {
+        controlData.elevatorInput.Level = 0;
+    }
+    else if (controlData.states.Level1)
+    {
+        controlData.elevatorInput.Level = 1;
+    }
+    else if (controlData.states.Level2)
+    {
+        controlData.elevatorInput.Level = 2;
+    }
+    else if (controlData.states.Level3)
+    {
+        controlData.elevatorInput.Level = 3;
+    }
+    else if (controlData.states.Level4)
+    {
+        controlData.elevatorInput.Level = 4;
+    }
+    else
+    {
+        controlData.elevatorInput.Level = 0; // No level selected
+    }
 }
 void ControllerInterface::UpdateClawInput(RobotControlData &controlData)
 {
@@ -153,7 +157,6 @@ void ControllerInterface::UpdateStates(RobotControlData &controlData)
         controlData.states.Level2 = false;
         controlData.states.Level3 = false;
         controlData.states.Level4 = false;
-        controlData.states.ManualMode = !controlData.states.ManualMode;
     }
     else
     {
