@@ -23,7 +23,6 @@ struct States {
     bool Level2;
     bool Level3;
     bool Level4;
-    bool ManualMode;
 };
 
 struct ClawInput{
