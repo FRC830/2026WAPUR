@@ -103,6 +103,10 @@ void Robot::TeleopPeriodic() {
     _swerve.Drive(_robot_control_data.swerveInput.xTranslation, _robot_control_data.swerveInput.yTranslation, _robot_control_data.swerveInput.rotation);
     m_claw.HandleInput(_robot_control_data);
     m_elevator.HandleInput(_robot_control_data);
+    if (_robot_control_data.resetPigeon.reset)
+    {
+      _gyro.Reset();
+    }
   }
 
 
