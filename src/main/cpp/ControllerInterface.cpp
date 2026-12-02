@@ -53,6 +53,12 @@ void ControllerInterface::UpdateElevatorInput(RobotControlData &controlData)
     if (controlData.elevatorInput.manualMode)
     {
         controlData.elevatorInput.Level = 0;
+        controlData.states.Level0 = true;
+        controlData.states.Level1 = false;
+        controlData.states.Level2 = false;
+        controlData.states.Level3 = false;
+        controlData.states.Level4 = false;
+
     }
     else if (controlData.states.Level1)
     {

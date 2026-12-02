@@ -44,9 +44,9 @@ class Elevator {
         
         double level0 = 0.0;
         double level1 = 1.0;
-        double level2 = 2.0;
-        double level3 = 10.0;
-        double level4 = 20.0;
+        double level2 = 36.13;
+        double level3 = 62.14;
+        double level4 = 86.15;
         units::angle::turn_t convertrot{level0};
 
 
