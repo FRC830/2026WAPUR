@@ -97,13 +97,13 @@ void Robot::TeleopInit() {
 }
 #include <iostream>
 void Robot::TeleopPeriodic() {
+  _controller_interface.UpdateRobotControlData(_robot_control_data);
 
   if (!IsAutonomous()) {
     _swerve.Drive(_robot_control_data.swerveInput.xTranslation, _robot_control_data.swerveInput.yTranslation, _robot_control_data.swerveInput.rotation);
     m_claw.HandleInput(_robot_control_data);
     m_elevator.HandleInput(_robot_control_data);
   }
-  _controller_interface.UpdateRobotControlData(_robot_control_data);
 
 
 }

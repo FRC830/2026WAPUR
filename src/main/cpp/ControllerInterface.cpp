@@ -150,14 +150,6 @@ void ControllerInterface::UpdateStates(RobotControlData &controlData)
         controlData.states.Level4 = true;
  
     }
-    else if (m_copilot.GetBackButtonPressed())
-    {
-        controlData.states.Level0 = true;
-        controlData.states.Level1 = false;
-        controlData.states.Level2 = false;
-        controlData.states.Level3 = false;
-        controlData.states.Level4 = false;
-    }
     else
     {
         controlData.states.Intaking = false;

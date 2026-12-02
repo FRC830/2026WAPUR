@@ -1,6 +1,7 @@
 #include "HAL/ElevatorHAL.h"
 #include <units/angle.h>
 #include <units/angular_velocity.h>
+#include <algorithm>
 
 using namespace units::literals; 
 
@@ -33,19 +34,6 @@ Elevator::Elevator() {
 }
 #include <iostream>
 
-void Elevator::MoveByInc(int dir){
-    
-    units::angle::turn_t convertrot{m_request.Position()};
-    if (dir == 1){
-        convertrot+=units::angle::turn_t(1);
-    }else if (dir == -1){
-        convertrot-=units::angle::turn_t(1);
-    }
-    m_elevatorA.SetControl(m_request.WithPosition(convertrot));
-    m_elevatorB.SetControl(ctre::phoenix6::controls::Follower{ELEVATOR_MOTOR_A_ID, ctre::phoenix6::signals::MotorAlignmentValue::Opposed});
-
-}
-
 
 void Elevator::MoveElevatorToPos(int level, bool manual, int dir){
     
@@ -73,11 +61,15 @@ void Elevator::MoveElevatorToPos(int level, bool manual, int dir){
     // Level 0 means "no level requested" and normally holds the elevator still,
     // but a manual nudge (bumper) doesn't request a level at all, so it must
     // still be allowed to move even though level == 0 here.
-    if (m_elevatorA.GetPosition().GetValue().value()<ratbot::MAX_ELEVATOR_HEIGHT && (level != 0 || manual))
+    if (level != 0 || manual)
     {
+        if (convertrot.value() > ratbot::MAX_ELEVATOR_HEIGHT)
+        {
+            convertrot = (units::angle::turn_t)(ratbot::MAX_ELEVATOR_HEIGHT);
+        }
         m_elevatorA.SetControl(m_request.WithPosition(convertrot));
         m_elevatorB.SetControl(ctre::phoenix6::controls::Follower{ELEVATOR_MOTOR_A_ID, ctre::phoenix6::signals::MotorAlignmentValue::Opposed});
-    }   
+    }
     // m_elevatorB.SetControl(ctre::phoenix6::controls::Follower{ELEVATOR_MOTOR_A_ID, ctre::phoenix6::signals::MotorAlignmentValue::Aligned});
 }
 
