@@ -21,6 +21,7 @@ class ControllerInterface
         frc::XboxController m_copilot{1};
         frc::Timer m_timer;
         std::string state = "Starting up";
+        
         double m_slowmodefactor = 0.25;
         double m_globalDuration = 0.0;
         bool variable = false;
