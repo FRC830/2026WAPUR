@@ -16,6 +16,6 @@ class Claw{
         rev::spark::SparkMax m_clawMotorB{CLAW_MOTOR_B_ID, rev::spark::SparkMax::MotorType::kBrushless};
 
         double m_speed = 0.3;
-        double m_Rspeed = 0.3;
+        double m_Rspeed = 0.5;
         
 };
