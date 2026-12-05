@@ -21,9 +21,9 @@ Elevator::Elevator() {
 
     // set Motion Magic settings
     auto& motionMagicConfigs = talonFXConfigs.MotionMagic;
-    units::angular_velocity::turns_per_second_t temprps{120.0};
+    units::angular_velocity::turns_per_second_t temprps{80.0}; //previous velocity was 120
     motionMagicConfigs.MotionMagicCruiseVelocity = temprps;// Target cruise velocity of 80 rps
-    units::angular_acceleration::turns_per_second_squared_t tempacc{200.0};
+    units::angular_acceleration::turns_per_second_squared_t tempacc{150.0}; //previous accel was 200
     motionMagicConfigs.MotionMagicAcceleration = tempacc; // Target acceleration of 160 rps/s (0.5 seconds)
     units::angular_jerk::turns_per_second_cubed_t tempjerk{1600.0};
     motionMagicConfigs.MotionMagicJerk = tempjerk; // Target jerk of 1600 rps/s/s (0.1 seconds)
