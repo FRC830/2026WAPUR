@@ -48,7 +48,8 @@ void Robot::DisabledPeriodic() {}
 void Robot::DisabledExit() {}
 
 void Robot::AutonomousInit() {
-
+  m_state = 0;
+  m_auto = m_autoChooser.GetSelected();
 }
 
 void Robot::AutonomousPeriodic() {
@@ -108,10 +109,9 @@ void Robot::TeleopPeriodic() {
   if (!IsAutonomous()) {
   _swerve.Drive(_robot_control_data.swerveInput.xTranslation, _robot_control_data.swerveInput.yTranslation, _robot_control_data.swerveInput.rotation);
   m_shooterMotor.SetVoltage(units::voltage::volt_t {
-    _robot_control_data.shootingInputs.Shooting ? 6 : 0
+    _robot_control_data.shootingInputs.Shooting ? 5.65 : 0
   });
   }
-
 
 }
 
