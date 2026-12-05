@@ -33,6 +33,7 @@ struct ElevatorInput{
     int Level;
     bool manualMode;
     int dir;
+    bool rezero;
 };
 
 struct RobotControlData
