@@ -14,6 +14,7 @@ class Elevator {
 
         void MoveElevatorToPos(int level, bool manualmode, int dir);
         void MoveByInc(int dir);
+        void Rezero();
         bool IsElevatorAtLevel(int wanted);
         double GetElevatorRot();
         double GetBElevatorRot();
@@ -49,6 +50,12 @@ class Elevator {
         double level4 = 86.15;
         units::angle::turn_t convertrot{level0};
 
+        // Set by Rezero() to the raw motor position (in turns) at the moment
+        // the copilot rezeros the elevator (e.g. after pushing it down to its
+        // hard stop). Every level height, and the max-height clamp, is offset
+        // by this value so they stay correct relative to wherever "the
+        // bottom" actually is, instead of assuming the motor's raw 0 is it.
+        double m_zeroOffset = 0.0;
 
         int level = 0;
 
