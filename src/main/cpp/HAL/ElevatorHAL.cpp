@@ -103,6 +103,19 @@ void Elevator::Rezero(){
     // MoveElevatorToPos, so they stay correct relative to the real bottom
     // without ever touching the motor's own position sensor.
     m_zeroOffset = m_elevatorA.GetPosition().GetValue().value();
+
+    // Rezeroing recalibrates the coordinate system, but by itself it
+    // doesn't tell the motor controller anything -- whatever absolute
+    // target it was last actively commanded to (e.g. a level requested
+    // before the driver let go and pushed the elevator down) is still
+    // being pursued, completely unaware the offset just changed. Re-home
+    // convertrot to level0 (now == the current actual position, since
+    // m_zeroOffset was just set to it) and re-issue the control request so
+    // the elevator holds right here instead of continuing to chase that
+    // stale target the moment it's let go.
+    convertrot = units::angle::turn_t(level0 + m_zeroOffset);
+    m_elevatorA.SetControl(m_request.WithPosition(convertrot));
+    m_elevatorB.SetControl(ctre::phoenix6::controls::Follower{ELEVATOR_MOTOR_A_ID, ctre::phoenix6::signals::MotorAlignmentValue::Opposed});
 }
 
 double Elevator::GetElevatorRot(){
