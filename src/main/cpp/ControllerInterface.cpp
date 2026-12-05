@@ -31,6 +31,12 @@ void ControllerInterface::UpdatePigeonInput(RobotControlData &controlData)
 #include <iostream>
 void ControllerInterface::UpdateElevatorInput(RobotControlData &controlData)
 {
+    // Manual rezero: copilot Start button tells the elevator that wherever
+    // it physically is right now (e.g. pushed down against its hard stop)
+    // is the new zero. Levels and the max-height clamp are defined as
+    // offsets from zero in the HAL, so they move with the rezero automatically.
+    controlData.elevatorInput.rezero = m_copilot.GetStartButtonPressed();
+
     if (m_copilot.GetLeftBumperButtonPressed())
     {
         controlData.elevatorInput.dir = 1;
