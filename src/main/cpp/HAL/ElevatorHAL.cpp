@@ -41,21 +41,23 @@ void Elevator::MoveElevatorToPos(int level, bool manual, int dir){
         convertrot += units::angle::turn_t(dir);
     }
     else{
+        // Every level is an offset from wherever Rezero() last captured as
+        // the bottom (level1 == bottom of the elevator, level0 == "don't move").
         if (level == 1)
-        { 
-            convertrot = units::angle::turn_t(level1);
+        {
+            convertrot = units::angle::turn_t(level1 + m_zeroOffset);
         }
         else if (level == 2)
         {
-            convertrot = units::angle::turn_t(level2);
+            convertrot = units::angle::turn_t(level2 + m_zeroOffset);
         }
         else if (level == 3)
         {
-            convertrot = units::angle::turn_t(level3);
+            convertrot = units::angle::turn_t(level3 + m_zeroOffset);
         }
         else if (level == 4)
         {
-            convertrot = units::angle::turn_t(level4);
+            convertrot = units::angle::turn_t(level4 + m_zeroOffset);
         }
     }
     // Level 0 means "no level requested" and normally holds the elevator still,
@@ -63,9 +65,10 @@ void Elevator::MoveElevatorToPos(int level, bool manual, int dir){
     // still be allowed to move even though level == 0 here.
     if (level != 0 || manual)
     {
-        if (convertrot.value() > ratbot::MAX_ELEVATOR_HEIGHT)
+        double maxHeight = ratbot::MAX_ELEVATOR_HEIGHT + m_zeroOffset;
+        if (convertrot.value() > maxHeight)
         {
-            convertrot = (units::angle::turn_t)(ratbot::MAX_ELEVATOR_HEIGHT);
+            convertrot = (units::angle::turn_t)(maxHeight);
         }
         m_elevatorA.SetControl(m_request.WithPosition(convertrot));
         m_elevatorB.SetControl(ctre::phoenix6::controls::Follower{ELEVATOR_MOTOR_A_ID, ctre::phoenix6::signals::MotorAlignmentValue::Opposed});
@@ -92,6 +95,15 @@ void Elevator::MoveElevatorToPos(int level, bool manual, int dir){
 //     MoveElevatorToPos(4); //Placeholder
 //     level = 4;
 // }
+
+void Elevator::Rezero(){
+    // Capture the raw motor position right now (e.g. the elevator pushed
+    // all the way down to its hard stop) as the new zero offset. Every
+    // level height and the max-height clamp get this offset added in
+    // MoveElevatorToPos, so they stay correct relative to the real bottom
+    // without ever touching the motor's own position sensor.
+    m_zeroOffset = m_elevatorA.GetPosition().GetValue().value();
+}
 
 double Elevator::GetElevatorRot(){
     return m_elevatorA.GetPosition().GetValue().value();
